@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link rel="stylesheet" href="../style.css">
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&family=Inter%3Awght%40400%3B500%3B700%3B900&family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+    <title>Registro de Compras</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="../permisos.js"></script>
+</head>
+<body class="bg-gray-50/40">
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col bg-white group/design-root overflow-x-hidden"
+      style='font-family: Inter, "Noto Sans", sans-serif;'>
+
+      <div class="layout-container flex h-full grow flex-col">
+        <header id="app-header"></header>
+
+
+        <!-- Contenedor principal en 2 columnas -->
+        <div class="gap-8 px-4 lg:px-8 flex flex-col lg:flex-row flex-1 justify-center py-6 max-w-[1440px] w-full mx-auto">
+          
+          <!-- Columna Izquierda: Tarjeta compacta de registro/edición -->
+          <div class="flex flex-col w-full lg:w-[430px] shrink-0">
+            <div class="rounded-xl border border-[#dbe0e6] bg-white p-6 shadow-xs">
+              <h2 id="titulo-form-compra" class="text-[#111418] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3 border-b border-[#f0f2f4]">Registrar Nueva Compra</h2>
+              
+              <!-- Proveedor y Fecha lado a lado -->
+              <form id="form-nueva-compra" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex flex-col w-full">
+                  <p class="text-[#111418] text-sm font-semibold pb-1.5">Proveedor</p>
+                  <select
+                    id="select-proveedor"
+                    name="id_Proveedor"
+                    class="form-select flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3 text-sm"
+                    required
+                  >
+                    <option value="">Cargando...</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col w-full">
+                  <p class="text-[#111418] text-sm font-semibold pb-1.5">Fecha de Compra</p>
+                  <input
+                    id="input-fecha"
+                    name="Fecha"
+                    type="date"
+                    class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3 text-sm"
+                    required
+                  />
+                </label>
+              </form>
+
+              <div class="mt-5 pt-4 border-t border-[#f0f2f4]">
+                <h3 class="text-[#111418] text-base font-bold pb-3">Agregar Productos al Pedido</h3>
+                
+                <form id="form-agregar-producto" class="space-y-3">
+                  <label class="flex flex-col w-full">
+                    <p class="text-[#111418] text-sm font-semibold pb-1.5">Producto</p>
+                    <select id="select-producto" class="form-select flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3 text-sm">
+                      <option value="">Seleccione un proveedor primero</option>
+                    </select>
+                  </label>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <label class="flex flex-col w-full">
+                      <p id="label-cantidad" class="text-[#111418] text-sm font-semibold pb-1.5">Cantidad (Unidades)</p>
+                      <input id="input-cantidad" type="number" step="1" min="1" placeholder="Ej: 10" class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3 text-sm"/>
+                    </label>
+
+                    <label class="flex flex-col w-full">
+                      <p class="text-[#111418] text-sm font-semibold pb-1.5">Precio Compra (U.)</p>
+                      <input id="input-precio" type="text" inputmode="decimal" placeholder="Ej: 1350.50" class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3 text-sm"/>
+                    </label>
+                  </div>
+
+                  <div id="campo-peso" class="hidden">
+                    <label class="flex flex-col w-full">
+                      <p class="text-[#111418] text-sm font-semibold pb-1.5">Peso por Pieza (Kg)</p>
+                      <input id="input-peso-unitario" type="number" step="0.001" min="0.001" placeholder="Ej: 4.5" class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3 text-sm"/>
+                    </label>
+                  </div>
+
+                  <div class="flex justify-end pt-1">
+                    <button
+                      id="btn-anadir-producto"
+                      type="submit"
+                      class="flex cursor-pointer items-center justify-center rounded-lg h-9 px-4 bg-blue-50 text-[#1172d4] border border-blue-200 text-sm font-bold hover:bg-blue-100 transition-colors"
+                    >
+                      + Añadir al detalle
+                    </button>
+                  </div>
+                </form>
+              </div>
+              
+              <!-- Cuadro de Productos Añadidos con scroll interno -->
+              <div class="mt-4 pt-4 border-t border-[#f0f2f4]">
+                <h3 class="text-[#111418] text-sm font-bold uppercase tracking-wider text-gray-600 pb-2">Productos Añadidos</h3>
+                <div class="max-h-48 overflow-y-auto overflow-x-auto rounded-lg border border-[#dbe0e6] bg-white">
+                  <table class="w-full table-auto">
+                    <thead class="sticky top-0 bg-gray-50 border-b border-[#dbe0e6]">
+                      <tr>
+                        <th class="px-3 py-2 text-left text-[#111418] text-xs font-semibold uppercase">Producto</th>
+                        <th class="px-3 py-2 text-left text-[#111418] text-xs font-semibold uppercase whitespace-nowrap">Cant</th>
+                        <th class="px-3 py-2 text-right text-[#111418] text-xs font-semibold uppercase whitespace-nowrap">Subtotal</th>
+                        <th class="px-2 py-2 text-center text-[#111418] text-xs font-semibold uppercase"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabla-productos-anadidos-body" class="divide-y divide-[#dbe0e6]">
+                      <tr><td colspan="4" class="py-5 px-4 text-center text-sm text-gray-400">Aún no hay productos</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="flex items-center justify-between mt-4 pt-2">
+                  <span class="text-sm font-medium text-gray-500">Total del Pedido</span>
+                  <p id="texto-total" class="text-[#111418] text-xl font-bold">$ 0,00</p>
+                </div>
+                
+                <div class="flex pt-4 justify-end gap-2">
+                  <button
+                    id="btn-cancelar-edicion"
+                    type="button"
+                    class="hidden cursor-pointer items-center justify-center rounded-lg h-10 px-4 border border-gray-300 text-gray-700 text-sm font-bold hover:bg-gray-100"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    id="btn-registrar-compra"
+                    type="button"
+                    class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-[#1172d4] text-white text-sm font-bold hover:bg-blue-700 transition-colors"
+                  >
+                    <span class="truncate">Registrar Compra</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Historial de Compras con buscador y scroll interno -->
+          <div class="flex flex-col flex-1 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4">
+              <div>
+                <h1 class="text-[#111418] text-[28px] lg:text-[32px] font-bold leading-tight">Compras a Proveedores</h1>
+                <p id="contador-compras" class="text-sm text-[#617589] mt-0.5">Cargando historial...</p>
+              </div>
+
+              <!-- Buscador rápido -->
+              <div class="w-full sm:w-72">
+                <input
+                  id="input-buscar-compra"
+                  type="text"
+                  placeholder="Filtrar por proveedor, producto o #ID..."
+                  class="form-input w-full rounded-lg border border-[#dbe0e6] bg-white h-10 px-3.5 text-sm text-[#111418] placeholder:text-[#617589] focus:outline-0 focus:border-[#1172d4]"
+                />
+              </div>
+            </div>
+
+            <!-- Contenedor con altura máxima y encabezado fijo -->
+            <div class="w-full overflow-hidden rounded-xl border border-[#dbe0e6] bg-white shadow-xs">
+              <div class="max-h-[600px] overflow-y-auto overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="sticky top-0 bg-gray-50 border-b border-[#dbe0e6] z-10">
+                    <tr class="text-[#111418] text-xs font-semibold uppercase tracking-wider">
+                      <th class="px-4 py-3.5 whitespace-nowrap">ID</th>
+                      <th class="px-4 py-3.5">Proveedor</th>
+                      <th class="px-4 py-3.5">Producto</th>
+                      <th class="px-4 py-3.5 whitespace-nowrap">Cant</th>
+                      <th class="px-4 py-3.5 whitespace-nowrap">Precio U.</th>
+                      <th class="px-4 py-3.5 whitespace-nowrap">Total</th>
+                      <th class="px-4 py-3.5 whitespace-nowrap">Fecha</th>
+                      <th class="px-4 py-3.5 text-right whitespace-nowrap">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabla-compras-body" class="divide-y divide-[#dbe0e6] text-sm">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <script src="../notificaciones.js" defer></script>
+    <script src="Compras_proveedores.js?v=13" defer></script>
+</body>
+</html>

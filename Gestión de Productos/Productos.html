@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link rel="stylesheet" href="../style.css">
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&family=Inter%3Awght%40400%3B500%3B700%3B900&family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+    <title>Productos</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="../permisos.js"></script>
+</head>
+<body class="bg-gray-50/40">
+    <div class="relative flex h-auto min-h-screen w-full flex-col bg-white group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
+      <div class="layout-container flex h-full grow flex-col">
+
+
+        <header id="app-header"></header>
+
+
+        <!-- Contenedor principal en 2 columnas -->
+        <div class="gap-8 px-4 lg:px-8 flex flex-col lg:flex-row flex-1 justify-center py-6 max-w-[1440px] w-full mx-auto">
+            
+            <!-- Columna Izquierda: Formulario en tarjeta -->
+            <div class="flex flex-col w-full lg:w-[400px] shrink-0">
+                <div class="rounded-xl border border-[#dbe0e6] bg-white p-6 shadow-xs">
+                    <h2 id="form-titulo" class="text-[#111418] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-2">Registrar Nuevo Producto</h2>
+                    
+                    <div class="pb-4 border-b border-[#f0f2f4]">
+                        <a href="Categoria.html" class="text-[#1172d4] hover:underline text-sm font-medium inline-flex items-center gap-1">
+                            ← Ir a Gestionar Categorías
+                        </a>
+                    </div>
+                    
+                    <form id="form-nuevo-producto" class="mt-4 space-y-3.5">
+                        <input type="hidden" id="edit-producto-id" name="id_Producto">
+                        
+                        <label class="flex flex-col w-full">
+                            <p class="text-[#111418] text-sm font-semibold pb-1.5">Nombre del Producto</p>
+                            <input name="Nombre" placeholder="Ingrese nombre del producto" class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3.5 text-sm" required />
+                        </label>
+
+                        <label class="flex flex-col w-full">
+                            <p class="text-[#111418] text-sm font-semibold pb-1.5">Descripción</p>
+                            <textarea
+                                name="Descripcion"
+                                placeholder="Ingrese descripción del producto"
+                                class="form-input flex w-full resize-none rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] min-h-20 placeholder:text-[#617589] p-3 text-sm"
+                            ></textarea>
+                        </label>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex flex-col w-full">
+                                <p class="text-[#111418] text-sm font-semibold pb-1.5">Categoría</p>
+                                <select id="select-categoria" name="id_Categoria" class="form-select flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3 text-sm" required>
+                                    <option value="">Cargando...</option>
+                                </select>
+                            </label>
+                            
+                            <label class="flex flex-col w-full">
+                                <p class="text-[#111418] text-sm font-semibold pb-1.5">Proveedor</p>
+                                <select id="select-proveedor" name="id_Proveedor" class="form-select flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3 text-sm" required>
+                                    <option value="">Cargando...</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex flex-col w-full">
+                                <p class="text-[#111418] text-sm font-semibold pb-1.5">Tipo de Venta</p>
+                                <select name="Tipo_Venta" class="form-select flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3 text-sm" required>
+                                    <option value="unidad" selected>Por Unidad</option>
+                                    <option value="peso">Por Peso (Kg)</option>
+                                </select>
+                            </label>
+
+                            <label class="flex flex-col w-full">
+                                <p class="text-[#111418] text-sm font-semibold pb-1.5">Vencimiento (Opc.)</p>
+                                <input name="Vencimiento" type="date" class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3 text-sm" />
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex flex-col w-full">
+                                <p class="text-[#111418] text-sm font-semibold pb-1.5">Precio Compra</p>
+                                <input name="Precio_Compra" type="number" step="0.01" min="20" placeholder="Ej: 1350.46" class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3.5 text-sm" required />
+                            </label>
+
+                            <label class="flex flex-col w-full">
+                                <p class="text-[#111418] text-sm font-semibold pb-1.5">Precio Venta</p>
+                                <input name="Precio_Venta" type="number" step="1" min="50" placeholder="Ej: 2700" class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3.5 text-sm" required />
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex flex-col w-full">
+                                <p class="text-[#111418] text-sm font-semibold pb-1.5">Stock Inicial</p>
+                                <input name="Stock_Actual" type="number" step="1" min="0" placeholder="0" class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3.5 text-sm" required />
+                            </label>
+
+                            <label class="flex flex-col w-full">
+                                <p class="text-[#111418] text-sm font-semibold pb-1.5">Stock Mínimo</p>
+                                <input name="Stock_Minimo" type="number" step="1" min="0" placeholder="Ej: 10" class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3.5 text-sm" value="0" required />
+                            </label>
+                        </div>
+
+                        <div class="flex pt-3 justify-end gap-2">
+                            <button id="form-boton-cancelar" type="button" class="hidden cursor-pointer items-center justify-center rounded-lg h-10 px-4 border border-gray-300 text-gray-700 text-sm font-bold hover:bg-gray-100">
+                                Cancelar
+                            </button>
+                            <button id="form-boton-submit" type="submit" class="flex min-w-[130px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-[#1172d4] text-white text-sm font-bold hover:bg-blue-700 transition-colors">
+                                <span class="truncate">Registrar Producto</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Columna Derecha: Tabla de Productos con scroll interno y buscador -->
+            <div class="flex flex-col flex-1 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4">
+                    <div>
+                        <h1 class="text-[#111418] text-[28px] lg:text-[32px] font-bold leading-tight">Administrar Productos</h1>
+                        <p id="contador-productos" class="text-sm text-[#617589] mt-0.5">Cargando productos...</p>
+                    </div>
+
+                    <!-- Buscador rápido -->
+                    <div class="w-full sm:w-72">
+                        <input
+                            id="input-buscar-producto-tabla"
+                            type="text"
+                            placeholder="Filtrar por nombre o categoría..."
+                            class="form-input w-full rounded-lg border border-[#dbe0e6] bg-white h-10 px-3.5 text-sm text-[#111418] placeholder:text-[#617589] focus:outline-0 focus:border-[#1172d4]"
+                        />
+                    </div>
+                </div>
+
+                <!-- Contenedor con altura máxima y encabezado fijo -->
+                <div class="w-full overflow-hidden rounded-xl border border-[#dbe0e6] bg-white shadow-xs">
+                    <div class="max-h-[600px] overflow-y-auto overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="sticky top-0 bg-gray-50 border-b border-[#dbe0e6] z-10">
+                                <tr class="text-[#111418] text-xs font-semibold uppercase tracking-wider">
+                                    <th class="px-4 py-3.5">Nombre del Producto</th>
+                                    <th class="px-4 py-3.5">Descripción</th>
+                                    <th class="px-4 py-3.5">Categoría</th>
+                                    <th class="px-4 py-3.5 whitespace-nowrap">Precio Venta</th>
+                                    <th class="px-4 py-3.5 whitespace-nowrap">Stock</th>
+                                    <th class="px-4 py-3.5 text-right whitespace-nowrap">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-productos-body" class="divide-y divide-[#dbe0e6] text-sm">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+      </div>
+    </div>
+    <script src="../notificaciones.js" defer></script>
+    <script src="Productos.js?v=2" defer></script>
+</body>
+</html>

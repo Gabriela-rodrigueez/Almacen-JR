@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link rel="stylesheet" href="../style.css">
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&family=Inter%3Awght%40400%3B500%3B700%3B900&family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+    <title>Proveedores</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="../permisos.js"></script>
+</head>
+<body class="bg-gray-50/40">
+    <div class="relative flex h-auto min-h-screen w-full flex-col bg-white group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
+      <div class="layout-container flex h-full grow flex-col">
+        
+        <header id="app-header"></header>
+
+
+        <!-- Contenedor principal en 2 columnas -->
+        <div class="gap-8 px-4 lg:px-8 flex flex-col lg:flex-row flex-1 justify-center py-6 max-w-[1440px] w-full mx-auto">
+          
+          <!-- Columna Izquierda: Formulario en tarjeta -->
+          <div class="flex flex-col w-full lg:w-[390px] shrink-0">
+            <div class="rounded-xl border border-[#dbe0e6] bg-white p-6 shadow-xs">
+              <h2 id="form-proveedor-titulo" class="text-[#111418] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3 border-b border-[#f0f2f4]">Añadir Nuevo Proveedor</h2>
+              
+              <form id="form-nuevo-proveedor" class="mt-4 space-y-3.5">
+                <input type="hidden" name="id_Proveedor" id="id_Proveedor_edit" value="">
+                
+                <label class="flex flex-col w-full">
+                  <p class="text-[#111418] text-sm font-semibold pb-1.5">Nombre del Proveedor</p>
+                  <input
+                    name="Nombre"
+                    placeholder="Ej: Mayorista Oscar David"
+                    class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3.5 text-sm"
+                    required
+                  />
+                </label>
+                
+                <label class="flex flex-col w-full">
+                  <p class="text-[#111418] text-sm font-semibold pb-1.5">Contacto (Teléfono / Email)</p>
+                  <input
+                    name="Contacto"
+                    placeholder="Ej: 2614526000"
+                    class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3.5 text-sm"
+                  />
+                </label>
+                
+                <label class="flex flex-col w-full">
+                  <p class="text-[#111418] text-sm font-semibold pb-1.5">Dirección</p>
+                  <input
+                    name="Direccion"
+                    placeholder="Ej: Sarmiento 1155, Guaymallén"
+                    class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-11 px-3.5 text-sm"
+                  />
+                </label>
+                
+                <div class="flex pt-3 justify-end gap-2">
+                  <button
+                    id="form-proveedor-cancelar-btn"
+                    type="button"
+                    class="hidden cursor-pointer items-center justify-center rounded-lg h-10 px-4 border border-gray-300 text-gray-700 text-sm font-bold hover:bg-gray-100"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    id="form-proveedor-submit-btn"  
+                    type="submit"
+                    class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-[#1172d4] text-white text-sm font-bold hover:bg-blue-700 transition-colors"
+                  >
+                    <span class="truncate">Añadir Proveedor</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Tablas -->
+          <div class="flex flex-col flex-1 min-w-0 space-y-6">
+            
+            <!-- Sección 1: Tabla de Proveedores -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-4 pb-4">
+                <div>
+                  <h1 class="text-[#111418] text-[28px] lg:text-[32px] font-bold leading-tight">Gestionar Proveedores</h1>
+                  <p id="contador-proveedores" class="text-sm text-[#617589] mt-0.5">Cargando proveedores...</p>
+                </div>
+
+                <!-- Buscador rápido -->
+                <div class="w-full sm:w-72">
+                  <input
+                    id="input-buscar-proveedor"
+                    type="text"
+                    placeholder="Filtrar por nombre, dirección o teléfono..."
+                    class="form-input w-full rounded-lg border border-[#dbe0e6] bg-white h-10 px-3.5 text-sm text-[#111418] placeholder:text-[#617589] focus:outline-0 focus:border-[#1172d4]"
+                  />
+                </div>
+              </div>
+
+              <div class="w-full overflow-hidden rounded-xl border border-[#dbe0e6] bg-white shadow-xs">
+                <div class="max-h-[300px] overflow-y-auto overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="sticky top-0 bg-gray-50 border-b border-[#dbe0e6] z-10">
+                      <tr class="text-[#111418] text-xs font-semibold uppercase tracking-wider">
+                        <th class="px-4 py-3.5">Nombre del Proveedor</th>
+                        <th class="px-4 py-3.5">Dirección</th>
+                        <th class="px-4 py-3.5">Contacto</th>
+                        <th class="px-4 py-3.5 text-right whitespace-nowrap">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabla-proveedores-body" class="divide-y divide-[#dbe0e6] text-sm">
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sección 2: Productos Suministrados -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
+                <div>
+                  <h2 class="text-[#111418] text-[20px] font-bold leading-tight">Productos Suministrados</h2>
+                  <p id="subtitulo-productos-proveedor" class="text-sm text-[#617589] mt-0.5">Hacé clic en el nombre de un proveedor para ver su catálogo</p>
+                </div>
+              </div>
+
+              <div class="w-full overflow-hidden rounded-xl border border-[#dbe0e6] bg-white shadow-xs">
+                <div class="max-h-[260px] overflow-y-auto overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="sticky top-0 bg-gray-50 border-b border-[#dbe0e6] z-10">
+                      <tr class="text-[#111418] text-xs font-semibold uppercase tracking-wider">
+                        <th class="px-4 py-3.5">Nombre del Producto</th>
+                        <th class="px-4 py-3.5 whitespace-nowrap">Stock Actual</th>
+                        <th class="px-4 py-3.5 text-right whitespace-nowrap">Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabla-productos-suministrados-body" class="divide-y divide-[#dbe0e6] text-sm">
+                      <tr>
+                        <td class="py-6 px-4 text-center text-[#617589]" colspan="3">Seleccione un proveedor de la lista superior para ver sus productos</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../notificaciones.js" defer></script>
+    <script src="Proveedores.js?v=2" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link rel="stylesheet" href="../style.css">
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&family=Inter%3Awght%40400%3B500%3B700%3B900&family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <title>Reportes y Análisis de Ventas</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="../permisos.js"></script>
+    <style>
+      @media print {
+        header, .no-print { display: none !important; }
+        body { background: white !important; }
+      }
+    </style>
+</head>
+<body class="bg-gray-50/40">
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col bg-white group/design-root overflow-x-hidden"
+      style='font-family: Inter, "Noto Sans", sans-serif;'
+    >
+      <div class="layout-container flex h-full grow flex-col">
+        
+        <header id="app-header"></header>
+
+
+        <div class="px-4 lg:px-8 flex flex-1 justify-center py-6 max-w-[1440px] w-full mx-auto">
+          <div class="flex flex-col flex-1 gap-6 min-w-0">
+            
+            <!-- Encabezado con acciones de exportación -->
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h1 class="text-[#111418] tracking-tight text-[28px] lg:text-[32px] font-bold leading-tight">Reportes y Análisis Comercial</h1>
+                <p class="text-[#617589] text-sm mt-0.5">Métricas de facturación, rotación de mercadería, actualización de precios y exportación.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 no-print">
+                <button
+                  id="btn-abrir-inflacion"
+                  type="button"
+                  class="cursor-pointer inline-flex items-center gap-2 rounded-lg h-10 px-4 border border-amber-300 bg-amber-50 text-amber-800 text-sm font-bold hover:bg-amber-100 transition-colors"
+                >
+                  <span class="material-symbols-outlined text-lg">trending_up</span>
+                  Ajuste Masivo de Precios
+                </button>
+                <button
+                  id="btn-exportar-csv"
+                  type="button"
+                  class="cursor-pointer inline-flex items-center gap-2 rounded-lg h-10 px-4 bg-green-600 text-white text-sm font-bold hover:bg-green-700 transition-colors"
+                >
+                  <span class="material-symbols-outlined text-lg">download</span>
+                  Exportar Excel (CSV)
+                </button>
+                <button
+                  onclick="window.print()"
+                  type="button"
+                  class="cursor-pointer inline-flex items-center gap-2 rounded-lg h-10 px-4 border border-[#dbe0e6] bg-white text-[#111418] text-sm font-bold hover:bg-gray-50 transition-colors"
+                >
+                  <span class="material-symbols-outlined text-lg">print</span>
+                  Imprimir / PDF
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 KPIs Financieros y Comerciales -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="rounded-xl border border-[#dbe0e6] bg-white p-5 shadow-xs">
+                <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Facturación (12 Meses)</p>
+                <p id="kpi-facturacion" class="text-2xl font-bold text-[#111418] mt-1">$ 0</p>
+                <p id="kpi-facturacion-sub" class="text-xs text-green-600 font-semibold mt-1">Ventas completadas</p>
+              </div>
+
+              <div class="rounded-xl border border-[#dbe0e6] bg-white p-5 shadow-xs">
+                <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Unidades Vendidas (Mes)</p>
+                <p id="kpi-unidades-mes" class="text-2xl font-bold text-[#1172d4] mt-1">0</p>
+                <p class="text-xs text-gray-500 mt-1">Salida de mercadería del mes</p>
+              </div>
+
+              <div class="rounded-xl border border-[#dbe0e6] bg-white p-5 shadow-xs">
+                <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Sin Movimiento (+6 Meses)</p>
+                <p id="kpi-baja-rotacion" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+                <p class="text-xs text-gray-500 mt-1">Productos estancados en depósito</p>
+              </div>
+
+              <div class="rounded-xl border border-[#dbe0e6] bg-white p-5 shadow-xs">
+                <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Precios Desactualizados</p>
+                <p id="kpi-precios-viejos" class="text-2xl font-bold text-red-600 mt-1">0</p>
+                <p class="text-xs text-gray-500 mt-1">Sin cambios hace +6 meses</p>
+              </div>
+            </div>
+
+            <!-- Sección de Gráficos Estadísticos -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="rounded-xl border border-[#dbe0e6] bg-white p-6 shadow-xs flex flex-col">
+                <div class="flex items-center justify-between pb-2">
+                  <div>
+                    <h3 class="text-[#111418] text-lg font-bold">Evolución de Facturación</h3>
+                    <p class="text-xs text-[#617589]">Ingresos mensuales de los últimos 6 meses</p>
+                  </div>
+                  <span id="tendencia-aumento" class="px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800"></span>
+                </div>
+                <div id="chart-tendencia-mensual" class="min-h-[220px] mt-2"></div>
+              </div>
+
+              <div class="rounded-xl border border-[#dbe0e6] bg-white p-6 shadow-xs flex flex-col">
+                <div class="flex items-center justify-between pb-2">
+                  <div>
+                    <h3 class="text-[#111418] text-lg font-bold">Top Productos Más Vendidos</h3>
+                    <p class="text-xs text-[#617589]">Ranking por unidades vendidas en el mes</p>
+                  </div>
+                  <span id="mas-vendidos-aumento" class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800"></span>
+                </div>
+                <div id="chart-mas-vendidos" class="min-h-[220px] mt-2"></div>
+              </div>
+            </div>
+
+            <!-- Pestañas de Reportes Detallados -->
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#dbe0e6] pb-3 no-print">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" data-tab="historial" class="btn-tab-reporte cursor-pointer px-4 py-2 rounded-lg text-sm font-bold bg-[#1172d4] text-white">
+                    Historial de Ventas
+                  </button>
+                  <button type="button" data-tab="rendimiento" class="btn-tab-reporte cursor-pointer px-4 py-2 rounded-lg text-sm font-bold bg-gray-100 text-gray-600 hover:bg-gray-200">
+                    Rendimiento por Producto
+                  </button>
+                  <button type="button" data-tab="rotacion" class="btn-tab-reporte cursor-pointer px-4 py-2 rounded-lg text-sm font-bold bg-gray-100 text-gray-600 hover:bg-gray-200">
+                    Baja Rotación (<span id="badge-rotacion">0</span>)
+                  </button>
+                  <button type="button" data-tab="precios" class="btn-tab-reporte cursor-pointer px-4 py-2 rounded-lg text-sm font-bold bg-gray-100 text-gray-600 hover:bg-gray-200">
+                    Precios Desactualizados (<span id="badge-precios">0</span>)
+                  </button>
+                </div>
+              </div>
+
+              <!-- VISTA 1: Historial de Ventas con Filtros -->
+              <div id="panel-historial" class="panel-reporte flex flex-col gap-4">
+                <div class="flex flex-wrap items-end gap-4 rounded-xl border border-[#dbe0e6] bg-white p-4 shadow-xs no-print">
+                  <label class="flex flex-col min-w-[170px] flex-1">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 pb-1">Fecha Inicio</span>
+                    <input
+                      id="filtro-fecha-inicio"
+                      type="date"
+                      class="form-input rounded-lg border border-[#dbe0e6] h-10 px-3 text-sm text-[#111418] focus:outline-0 focus:border-[#1172d4]"
+                    />
+                  </label>
+                  <label class="flex flex-col min-w-[170px] flex-1">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 pb-1">Fecha Fin</span>
+                    <input
+                      id="filtro-fecha-fin"
+                      type="date"
+                      class="form-input rounded-lg border border-[#dbe0e6] h-10 px-3 text-sm text-[#111418] focus:outline-0 focus:border-[#1172d4]"
+                    />
+                  </label>
+                  <label class="flex flex-col min-w-[200px] flex-1">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 pb-1">Categoría</span>
+                    <select
+                      id="filtro-tipo-producto"
+                      class="form-select rounded-lg border border-[#dbe0e6] h-10 px-3 text-sm text-[#111418] focus:outline-0 focus:border-[#1172d4]"
+                    >
+                      <option value="0">Todas las Categorías</option>
+                    </select>
+                  </label>
+                  <button
+                    id="btn-limpiar-filtros"
+                    type="button"
+                    class="cursor-pointer h-10 px-4 rounded-lg border border-gray-300 text-gray-700 text-sm font-bold hover:bg-gray-100"
+                  >
+                    Limpiar
+                  </button>
+                </div>
+
+                <div class="w-full overflow-hidden rounded-xl border border-[#dbe0e6] bg-white shadow-xs">
+                  <div class="max-h-[420px] overflow-y-auto overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                      <thead class="sticky top-0 bg-gray-50 border-b border-[#dbe0e6] z-10">
+                        <tr class="text-[#111418] text-xs font-semibold uppercase tracking-wider">
+                          <th class="px-4 py-3.5 whitespace-nowrap">Fecha</th>
+                          <th class="px-4 py-3.5">Producto</th>
+                          <th class="px-4 py-3.5 whitespace-nowrap">Cantidad Vendida</th>
+                          <th class="px-4 py-3.5 whitespace-nowrap">Ingresos</th>
+                          <th class="px-4 py-3.5 whitespace-nowrap">Descuento</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tabla-historial-body" class="divide-y divide-[#dbe0e6] text-sm">
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VISTA 2: Rendimiento por Producto -->
+              <div id="panel-rendimiento" class="panel-reporte hidden">
+                <div class="w-full overflow-hidden rounded-xl border border-[#dbe0e6] bg-white shadow-xs">
+                  <div class="max-h-[460px] overflow-y-auto overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                      <thead class="sticky top-0 bg-gray-50 border-b border-[#dbe0e6] z-10">
+                        <tr class="text-[#111418] text-xs font-semibold uppercase tracking-wider">
+                          <th class="px-4 py-3.5">Producto</th>
+                          <th class="px-4 py-3.5 whitespace-nowrap">Ventas Totales</th>
+                          <th class="px-4 py-3.5 whitespace-nowrap">Unidades Vendidas</th>
+                          <th class="px-4 py-3.5 whitespace-nowrap">Precio Promedio</th>
+                          <th class="px-4 py-3.5 whitespace-nowrap">Stock Actual</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tabla-rendimiento-body" class="divide-y divide-[#dbe0e6] text-sm">
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VISTA 3: Productos de Baja Rotación -->
+              <div id="panel-rotacion" class="panel-reporte hidden">
+                <div class="w-full overflow-hidden rounded-xl border border-[#dbe0e6] bg-white shadow-xs">
+                  <div class="max-h-[460px] overflow-y-auto overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                      <thead class="sticky top-0 bg-gray-50 border-b border-[#dbe0e6] z-10">
+                        <tr class="text-[#111418] text-xs font-semibold uppercase tracking-wider">
+                          <th class="px-4 py-3.5">Producto</th>
+                          <th class="px-4 py-3.5 whitespace-nowrap">Stock Inmovilizado</th>
+                          <th class="px-4 py-3.5">Diagnóstico</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tabla-rotacion-body" class="divide-y divide-[#dbe0e6] text-sm">
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VISTA 4: Precios Desactualizados -->
+              <div id="panel-precios" class="panel-reporte hidden">
+                <div class="w-full overflow-hidden rounded-xl border border-[#dbe0e6] bg-white shadow-xs">
+                  <div class="max-h-[460px] overflow-y-auto overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                      <thead class="sticky top-0 bg-gray-50 border-b border-[#dbe0e6] z-10">
+                        <tr class="text-[#111418] text-xs font-semibold uppercase tracking-wider">
+                          <th class="px-4 py-3.5">Producto</th>
+                          <th class="px-4 py-3.5 whitespace-nowrap">Precio Venta Actual</th>
+                          <th class="px-4 py-3.5 whitespace-nowrap">Última Actualización</th>
+                          <th class="px-4 py-3.5 text-right whitespace-nowrap">Acción</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tabla-precios-body" class="divide-y divide-[#dbe0e6] text-sm">
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Ajuste Masivo por Inflación -->
+    <div id="modal-inflacion" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs">
+      <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 mx-4">
+        <h3 class="text-xl font-bold text-[#111418]">Ajuste Masivo de Precios</h3>
+        <p class="text-sm text-gray-500 mt-1">Aplicá un aumento porcentual a todos los productos activos y guardalo en el historial.</p>
+
+        <form id="form-inflacion" class="mt-4 space-y-4">
+          <label class="flex flex-col w-full">
+            <span class="text-sm font-semibold text-[#111418] pb-1.5">Porcentaje de Aumento (%)</span>
+            <input
+              id="input-porcentaje-inflacion"
+              type="number"
+              step="0.1"
+              min="0.1"
+              placeholder="Ej: 10"
+              class="form-input rounded-lg border border-[#dbe0e6] h-11 px-3.5 text-base text-[#111418] focus:outline-0 focus:border-[#1172d4]"
+              required
+            />
+          </label>
+
+          <label class="flex flex-col w-full">
+            <span class="text-sm font-semibold text-[#111418] pb-1.5">Motivo del Ajuste</span>
+            <input
+              id="input-motivo-inflacion"
+              type="text"
+              value="Ajuste general por inflación"
+              class="form-input rounded-lg border border-[#dbe0e6] h-11 px-3.5 text-sm text-[#111418] focus:outline-0 focus:border-[#1172d4]"
+              required
+            />
+          </label>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button
+              id="btn-cancelar-inflacion"
+              type="button"
+              class="cursor-pointer px-4 py-2 rounded-lg border border-gray-300 text-gray-700 text-sm font-bold hover:bg-gray-100"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="cursor-pointer px-5 py-2 rounded-lg bg-[#1172d4] text-white text-sm font-bold hover:bg-blue-700"
+            >
+              Aplicar Aumento
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="../notificaciones.js" defer></script>
+    <script src="Reportes.js?v=2" defer></script>
+</body>
+</html>
+
+

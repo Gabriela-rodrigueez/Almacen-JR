@@ -1,0 +1,29 @@
+/* Reserva el espacio fijo del header desde el primer instante (evita el salto) */
+body {
+    overflow: hidden;
+    margin: 0;
+}
+
+#app-header,
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    z-index: 50;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.layout-container {
+    margin-top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+
+/* Transición suave entre páginas */
+@view-transition {
+    navigation: auto;
+}

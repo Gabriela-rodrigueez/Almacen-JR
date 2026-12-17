@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link rel="stylesheet" href="../style.css">
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&family=Inter%3Awght%40400%3B500%3B700%3B900&family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+    <title>Gestión de Categorías</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="../permisos.js"></script>
+</head>
+<body class="bg-gray-50/40">
+    <div class="relative flex h-auto min-h-screen w-full flex-col bg-white group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
+      <div class="layout-container flex h-full grow flex-col">
+        
+        <!-- Header completo igual al resto del sistema -->
+        <header id="app-header"></header>
+
+
+        <!-- Contenedor principal en 2 columnas -->
+        <div class="gap-8 px-4 lg:px-8 flex flex-col lg:flex-row flex-1 justify-center py-6 max-w-[1300px] w-full mx-auto">
+          
+          <!-- Columna Izquierda: Formulario -->
+          <div class="flex flex-col w-full lg:w-[380px] shrink-0">
+            <div class="rounded-xl border border-[#dbe0e6] bg-white p-6 shadow-xs">
+                <div class="flex items-center justify-between pb-2">
+                    <h2 id="form-categoria-titulo" class="text-[#111418] text-[22px] font-bold leading-tight tracking-[-0.015em]">Nueva Categoría</h2>
+                </div>
+                
+                <div class="pb-4 border-b border-[#f0f2f4]">
+                    <a href="Productos.html" class="text-[#1172d4] hover:underline text-sm font-medium inline-flex items-center gap-1">
+                        ← Volver a Productos
+                    </a>
+                </div>
+
+                <form id="form-categoria" class="mt-4 space-y-4">
+                    <input type="hidden" id="edit-categoria-id">
+
+                    <label class="flex flex-col w-full">
+                        <p class="text-[#111418] text-sm font-semibold pb-2">Nombre de la Categoría</p>
+                        <input
+                            id="input-nueva-categoria"
+                            placeholder="Ej: Lácteos y Fiambres"
+                            class="form-input flex w-full rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] h-12 placeholder:text-[#617589] px-3.5 text-base"
+                            required
+                        />
+                    </label>
+
+                    <label class="flex flex-col w-full">
+                        <p class="text-[#111418] text-sm font-semibold pb-2">Descripción (Opcional)</p>
+                        <textarea
+                            id="input-nueva-categoria-desc"
+                            placeholder="Breve descripción de los productos que incluye..."
+                            class="form-input flex w-full resize-none rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#1172d4] min-h-24 placeholder:text-[#617589] p-3.5 text-base"
+                        ></textarea>
+                    </label>
+
+                    <div class="flex pt-2 justify-end gap-2">
+                        <button
+                            id="btn-cancelar-edicion"
+                            type="button"
+                            class="hidden cursor-pointer items-center justify-center rounded-lg h-10 px-4 border border-gray-300 text-gray-700 text-sm font-bold hover:bg-gray-100"
+                        >
+                            Cancelar
+                        </button>
+                        <button
+                            id="form-categoria-btn"
+                            type="submit"
+                            class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-[#1172d4] text-white text-sm font-bold hover:bg-blue-700 transition-colors"
+                        >
+                            <span class="truncate">Añadir Categoría</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Tabla de Categorías -->
+          <div class="flex flex-col flex-1 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4">
+                <div>
+                    <h1 class="text-[#111418] text-[28px] lg:text-[32px] font-bold leading-tight">Categorías Existentes</h1>
+                    <p id="contador-categorias" class="text-sm text-[#617589] mt-0.5">Cargando categorías...</p>
+                </div>
+                
+                <!-- Buscador rápido -->
+                <div class="w-full sm:w-64">
+                    <input
+                        id="input-buscar-categoria"
+                        type="text"
+                        placeholder="Filtrar categoría..."
+                        class="form-input w-full rounded-lg border border-[#dbe0e6] bg-white h-10 px-3.5 text-sm text-[#111418] placeholder:text-[#617589] focus:outline-0 focus:border-[#1172d4]"
+                    />
+                </div>
+            </div>
+
+            <!-- Contenedor con altura máxima y scroll interno para que no se estire hasta el infinito -->
+            <div class="w-full overflow-hidden rounded-xl border border-[#dbe0e6] bg-white shadow-xs">
+                <div class="max-h-[540px] overflow-y-auto overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="sticky top-0 bg-gray-50 border-b border-[#dbe0e6] z-10">
+                            <tr class="text-[#111418] text-xs font-semibold uppercase tracking-wider">
+                                <th class="px-5 py-3.5">Nombre</th>
+                                <th class="px-5 py-3.5">Descripción</th>
+                                <th class="px-5 py-3.5 text-right whitespace-nowrap">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-categorias-existentes" class="divide-y divide-[#dbe0e6] text-sm">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <script src="../notificaciones.js" defer></script>
+    <script src="Categoria.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link rel="stylesheet" href="../style.css">
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&family=Inter%3Awght%40400%3B500%3B600%3B700%3B800&family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <title>Iniciar Sesión - Almacén JR</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+</head>
+<body class="bg-gray-50/70">
+    <div
+      class="relative flex min-h-screen w-full flex-col justify-between overflow-x-hidden"
+      style='font-family: "Inter", "Noto Sans", sans-serif;'
+    >
+      <!-- Header minimalista consistente con el sistema -->
+      <header class="flex items-center justify-between border-b border-[#f0f2f4] bg-white px-6 lg:px-10 py-3.5">
+        <div class="flex items-center gap-3 text-[#111418]">
+          <div class="size-5 text-[#1172d4]">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+            </svg>
+          </div>
+          <h2 class="text-[#111418] text-lg font-bold leading-tight tracking-[-0.015em]">Almacén JR</h2>
+        </div>
+        <span class="text-xs font-medium text-[#617589]">Sistema de Gestión Comercial</span>
+      </header>
+
+      <!-- Contenedor centrado vertical y horizontalmente -->
+      <main class="flex flex-1 items-center justify-center px-4 py-10">
+        <div class="w-full max-w-[420px] rounded-2xl border border-[#dbe0e6] bg-white p-8 shadow-sm">
+          
+          <!-- Encabezado de la tarjeta -->
+          <div class="flex flex-col items-center text-center mb-6">
+            <div class="size-12 rounded-xl bg-blue-50 text-[#1172d4] flex items-center justify-center mb-3">
+              <svg class="size-6" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+              </svg>
+            </div>
+            <h1 class="text-[#111418] text-2xl font-bold tracking-tight">Bienvenido de nuevo</h1>
+            <p class="text-[#617589] text-sm mt-1">Ingresá tus credenciales para acceder al panel</p>
+          </div>
+
+          <!-- Alerta de estado -->
+          <div id="messageDisplay" class="hidden mb-4 rounded-lg px-3.5 py-2.5 text-sm font-medium text-center"></div>
+
+          <!-- Formulario -->
+          <form id="login-form" class="space-y-4">
+            <label class="flex flex-col w-full">
+              <span class="text-[#111418] text-sm font-semibold pb-1.5">Correo Electrónico</span>
+              <div class="relative">
+                <span class="material-symbols-outlined text-gray-400 text-xl absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">mail</span>
+                <input
+                  id="usernameInput"
+                  type="email"
+                  placeholder="ejemplo@almacenjr.com"
+                  autocomplete="email"
+                  class="form-input w-full rounded-lg border border-[#dbe0e6] bg-white h-11 pl-10 pr-3.5 text-sm text-[#111418] placeholder:text-[#617589] focus:outline-0 focus:border-[#1172d4]"
+                  required
+                />
+              </div>
+            </label>
+
+            <label class="flex flex-col w-full">
+              <span class="text-[#111418] text-sm font-semibold pb-1.5">Contraseña</span>
+              <div class="relative">
+                <span class="material-symbols-outlined text-gray-400 text-xl absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">lock</span>
+                <input
+                  id="passwordInput"
+                  type="password"
+                  placeholder="••••••••"
+                  autocomplete="current-password"
+                  class="form-input w-full rounded-lg border border-[#dbe0e6] bg-white h-11 pl-10 pr-10 text-sm text-[#111418] placeholder:text-[#617589] focus:outline-0 focus:border-[#1172d4]"
+                  required
+                />
+                <button
+                  id="togglePasswordBtn"
+                  type="button"
+                  title="Mostrar u ocultar contraseña"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer flex items-center"
+                >
+                  <span id="togglePasswordIcon" class="material-symbols-outlined text-xl">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <div class="pt-2">
+              <button
+                id="loginButton"
+                type="submit"
+                class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg h-11 px-4 bg-[#1172d4] text-white text-sm font-bold hover:bg-blue-700 transition-colors disabled:opacity-60"
+              >
+                <span>Iniciar Sesión</span>
+                <span class="material-symbols-outlined text-lg">arrow_forward</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </main>
+
+      <footer class="py-4 text-center text-xs text-[#617589]">
+        © Almacén JR — Todos los derechos reservados
+      </footer>
+    </div>
+    <script src="../notificaciones.js" defer></script>
+    <script src="Login.js?v=2" defer></script>
+</body>
+</html>
